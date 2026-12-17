@@ -5,7 +5,7 @@ const { themes } = require('prism-react-renderer');
 const config = {
   title: 'HaulMP API Documentation',
   tagline: 'Reference for the public HaulMP endpoints',
-  url: 'http://api.haulmp.online',
+  url: 'https://api.haulmp.online',
   baseUrl: '/',
   organizationName: 'infoblock',
   projectName: 'HaulMP-API-Documentation',
