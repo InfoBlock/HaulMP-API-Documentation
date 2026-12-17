@@ -6,7 +6,7 @@ const config = {
   title: 'HaulMP API Documentation',
   tagline: 'Reference for the public HaulMP endpoints',
   url: 'http://api.haulmp.online',
-  baseUrl: '/HaulMP-API-Documentation/',
+  baseUrl: '/',
   organizationName: 'infoblock',
   projectName: 'HaulMP-API-Documentation',
   onBrokenLinks: 'throw',
