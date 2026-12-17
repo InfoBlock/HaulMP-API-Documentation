@@ -33,6 +33,7 @@ const config = {
       items: [
         { to: '/', label: 'Docs', position: 'left' },
         { href: 'https://haulmp.com', label: 'HaulMP', position: 'right' },
+        { href: 'https://haulmp.online', label: 'HaulMP Tools', position: 'right' },
       ],
     },
     footer: {
