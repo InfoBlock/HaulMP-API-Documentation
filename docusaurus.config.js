@@ -39,7 +39,7 @@ const config = {
     footer: {
       style: 'dark',
       copyright:
-        'Unofficial documentation compiled from the endpoint inventory dated 2 Oct 2026. Endpoints may change without notice.',
+        'Unofficial documentation compiled from the endpoint inventory dated 2 Oct 2026, re-compiled on 19 Dec 2026. Endpoints may change without notice.',
     },
     prism: {
       theme: themes.github,
