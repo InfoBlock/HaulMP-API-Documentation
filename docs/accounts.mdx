@@ -1,0 +1,70 @@
+---
+id: accounts
+title: Accounts
+sidebar_position: 3
+---
+
+import Endpoint from '@site/src/components/Endpoint';
+
+# Accounts
+
+**Base URL:** `https://accounts.haulmp.com/api`
+**Authentication:** signed in (session cookie). See [Conventions](./conventions.md#authentication).
+
+All endpoints below were observed as `GET` requests from the accounts website. Response bodies are described by their top-level keys only.
+
+## Session
+
+<Endpoint method="GET" base="https://accounts.haulmp.com/api" path="/session" />
+
+Returns the current session. The `csrf` field is the token to send as `X-CSRF-Token` on later calls to this host. The same response shape is returned by `/api/session` on the [company platform](./company-platform.mdx#signed-in-endpoints) and the [forum](./forum.mdx#signed-in-endpoints) hosts.
+
+| Key | Description |
+| --- | --- |
+| `user` | The signed-in user: `id`, `handle`, `displayName`, `bio`, `country`, `createdAt`, `avatar`, `steamLinked`, `discordLinked` |
+| `csrf` | CSRF token for this session |
+| `beta` | Whether beta access is enabled |
+| `canDownload` | Whether the account can download the game client |
+| `staffAccess` | Whether the account has staff access |
+| `settings` | Privacy settings: `driverVisibility`, `shareLocation`, `shareCompanyTelemetry`, `shareJourneyHistory`, `showOnLeaderboards` |
+| `identity` | Linked Steam and Discord identities (`id`, `name`, `avatar`, `linkedAt`) |
+| `providers` | Available sign-in providers |
+| `requireSteam` | Whether a linked Steam account is required |
+| `passwordSet` | Whether the account has a password |
+| `email`, `emailVerified` | Account email and its verification state |
+
+```bash
+curl https://accounts.haulmp.com/api/session \
+  -H "Accept: application/json" \
+  -H "Cookie: <session cookie>"
+```
+
+## Session summary
+
+<Endpoint method="GET" base="https://accounts.haulmp.com/api" path="/session/brief" />
+
+A lightweight signed-in check, used by the main site to show the sign-in state. Returns `signedIn`, `handle` and `avatar`.
+
+## Billing overview
+
+<Endpoint method="GET" base="https://accounts.haulmp.com/api" path="/billing" />
+
+Returns billing state and available plans. Keys: `mode`, `signedIn`, `admin`, `maxSlots`, `patreon`, `patreonTiers`, `patreonUrl`, `reviewDays`, `plans`, `memberOf`, `memberVtc`, `hasCustomer`.
+
+## Amounts due
+
+<Endpoint method="GET" base="https://accounts.haulmp.com/api" path="/billing/due" />
+
+Returns items currently due, in `items`. The web client sends no `X-CSRF-Token` on this call. The same endpoint exists on the company platform and forum hosts.
+
+## Supporter status
+
+<Endpoint method="GET" base="https://accounts.haulmp.com/api" path="/account/supporter" />
+
+Returns the account's supporter tier and link state. Keys: `tier`, `name`, `colour`, `since`, `hidden`, `linkedPatreon`, `hasDiscord`, `canLink`, `patreonUrl`, `tiers`.
+
+## Account deletion
+
+<Endpoint method="GET" base="https://accounts.haulmp.com/api" path="/account/deletion" />
+
+Returns any pending deletion request. Keys: `requestedAt`, `graceDays`, `deletesAt`.

@@ -6,11 +6,11 @@ sidebar_position: 5
 
 import Endpoint from '@site/src/components/Endpoint';
 
-# Forum (public)
+# Forum
 
 **Base URL:** `https://forum.haulmp.com/api/forum`
 
-Only a few endpoints are public. All other forum endpoints require sign-in and are not documented here.
+Most endpoints below are public. Those under [Signed-in endpoints](#signed-in-endpoints) need a session cookie and CSRF token (see [Conventions](./conventions.md#authentication)). Other signed-in forum endpoints are not documented here.
 
 ## Categories
 
@@ -123,3 +123,48 @@ curl https://forum.haulmp.com/api/forum/leaderboard?time=
 <Endpoint method="GET" base="https://forum.haulmp.com/api/forum" path="/roles" />
 
 Returns all the Forum Roles
+
+## Signed-in endpoints
+
+**Authentication:** session cookie plus `X-CSRF-Token`. Get the token from `GET https://forum.haulmp.com/api/session`, which returns the same response as the [accounts session](./accounts.mdx#session).
+
+### Current member permissions
+
+<Endpoint method="GET" base="https://forum.haulmp.com/api/forum" path="/me" />
+
+Returns the signed-in member's forum permissions. Keys: `admin`, `staff`, `director`, `grantGame`, `canAssign`, `canManage`, `accounts`, `role`, `roles`, `manages`, `openReports`, `reviewer`.
+
+### Forum agreement
+
+<Endpoint method="GET" base="https://forum.haulmp.com/api/forum" path="/agreement" />
+
+Returns the forum agreement and the member's signing state. Keys: `agreement`, `team`, `canSign`, `roles`, `register`, `signed`, `earlier`, `prefill`.
+
+### Unread notification count
+
+<Endpoint method="GET" base="https://forum.haulmp.com/api/forum" path="/notifications/count" />
+
+Returns the number of unread notifications as `unread`.
+
+```bash
+curl https://forum.haulmp.com/api/forum/notifications/count \
+  -H "Accept: application/json" \
+  -H "Cookie: <session cookie>" \
+  -H "X-CSRF-Token: <csrf from /api/session>"
+```
+
+## Seasonal event
+
+These endpoints are served under `https://forum.haulmp.com/api/christmas`, not under `/api/forum`. The web client sends no `X-CSRF-Token` on them.
+
+<Endpoint method="GET" base="https://forum.haulmp.com/api/christmas" path="/leaderboard" />
+
+Public. Returns the event leaderboard. Keys: `open`, `updated`, `top`, `today`, `days`, `totals`.
+
+<Endpoint method="GET" base="https://forum.haulmp.com/api/christmas" path="/me" />
+
+Returns the signed-in user's progress. Keys: `open`, `signedIn`, `day`, `event`, `today`.
+
+:::note
+`/roles` above was requested with a CSRF header by the web client and supports conditional requests (`If-None-Match`, with `304 Not Modified` observed).
+:::

@@ -6,12 +6,12 @@ sidebar_position: 4
 
 import Endpoint from '@site/src/components/Endpoint';
 
-# Company platform (public)
+# Company platform
 
 **Base URL:** `https://vtc.haulmp.com/api`
-**Authentication:** none, for the `/public/*` endpoints below
+**Authentication:** none for the endpoints in the sections below up to [Signed-in endpoints](#signed-in-endpoints); the signed-in endpoints use a session cookie and CSRF token (see [Conventions](./conventions.md#authentication)).
 
-Everything else on this API requires sign-in and is not documented here. On this platform, `{c}` denotes a **company id**.
+Only a subset of the signed-in API is documented here. On this platform, `{c}` denotes a **company id**.
 
 ## Company directory
 
@@ -25,6 +25,16 @@ Returns a paged company directory.
 
 ```bash
 curl "https://vtc.haulmp.com/api/public/directory?page=1"
+```
+
+## Directory countries
+
+<Endpoint method="GET" base="https://vtc.haulmp.com/api" path="/public/directory/countries" />
+
+Returns the countries available as directory filters, in `countries`.
+
+```bash
+curl https://vtc.haulmp.com/api/public/directory/countries
 ```
 
 ## Company list
@@ -108,3 +118,44 @@ curl "https://vtc.haulmp.com/api/catalogue/ets2/freight?from=&cargo="
 <Endpoint method="GET" base="https://vtc.haulmp.com/api" path="/skins" />
 
 Browse available skins
+
+## Signed-in endpoints
+
+**Authentication:** session cookie plus `X-CSRF-Token` (except where noted). Get the token from `GET /session`, as described in [Conventions](./conventions.md#authentication).
+
+### Session
+
+<Endpoint method="GET" base="https://vtc.haulmp.com/api" path="/session" />
+
+Same response as the [accounts session](./accounts.mdx#session). Returns the user, the `csrf` token and account settings.
+
+### My companies
+
+<Endpoint method="GET" base="https://vtc.haulmp.com/api" path="/vtcs" />
+
+Returns companies for the signed-in user. Whether this is the user's own companies or all companies isn't confirmed, and the response shape wasn't captured.
+
+### Company notifications
+
+<Endpoint method="GET" base="https://vtc.haulmp.com/api" path="/vtc-notifications" />
+
+Returns company notifications. Keys: `items`, `unread`, and `next` (a cursor for the next page, `null` when there are no more).
+
+### Message notifications
+
+<Endpoint method="GET" base="https://vtc.haulmp.com/api" path="/message-notifications" />
+
+Returns message threads with unread messages. Keys: `unread`, `threads`.
+
+### Amounts due
+
+<Endpoint method="GET" base="https://vtc.haulmp.com/api" path="/billing/due" />
+
+Returns items currently due, in `items`. The web client sends the session cookie only, with no `X-CSRF-Token`.
+
+```bash
+curl https://vtc.haulmp.com/api/vtc-notifications \
+  -H "Accept: application/json" \
+  -H "Cookie: <session cookie>" \
+  -H "X-CSRF-Token: <csrf from /session>"
+```
