@@ -17,15 +17,27 @@ import Endpoint from '@site/src/components/Endpoint';
 
 Returns the positions of all online players and the active road events.
 
+Top-level keys: `online`, `updatedAt`, `serverTime`, `rigs`, `players`, `events`.
+
 ```bash
 curl https://map.haulmp.com/api/live
+```
+
+## Servers
+
+<Endpoint method="GET" base="https://map.haulmp.com" path="/api/servers" />
+
+Returns the list of game servers as an array of objects with `id`, `name`, `online` and `players`.
+
+```bash
+curl https://map.haulmp.com/api/servers
 ```
 
 ## Places
 
 <Endpoint method="GET" base="https://map.haulmp.com" path="/places.json?v=" />
 
-Returns the cities and places with their coordinates.
+Returns the cities and places with their coordinates. Top-level keys: `version`, `cities`, `places`.
 
 | Query | Description |
 | --- | --- |
@@ -63,3 +75,11 @@ Returns the water layer as GeoJSON.
 <Endpoint method="GET" base="https://map.haulmp.com" path="/countries.geojson" />
 
 Returns the country borders as GeoJSON.
+
+## Other static layers
+
+<Endpoint method="GET" base="https://map.haulmp.com" path="/bus-stations.geojson?v=" />
+<Endpoint method="GET" base="https://map.haulmp.com" path="/winterland.geojson?v=" />
+<Endpoint method="GET" base="https://map.haulmp.com" path="/sprites-coaches.json" />
+
+Additional map layers: bus stations and the winter map as GeoJSON, and an index of the map's sprite icons. The GeoJSON files are served as `application/octet-stream` and accept the same cache-busting `v` query as [Places](#places).
